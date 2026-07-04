@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="bg-gray-100 min-h-[calc(100vh-73px)] py-8 px-4">
+    <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-md border border-gray-200 overflow-hidden flex flex-col h-[600px]">
+        
+        <!-- Header -->
+        <div class="bg-white border-b border-gray-200 p-4 flex items-center gap-4">
+            <img src="https://i.pravatar.cc/100?u={{ guide.id }}" class="w-12 h-12 rounded-full object-cover">
+            <div>
+                <h3 class="font-bold text-slate-800">{{ guide.name }}</h3>
+                <p class="text-xs text-green-500 font-bold flex items-center gap-1">
+                    <span class="w-2 h-2 bg-green-500 rounded-full inline-block"></span> Online
+                </p>
+            </div>
+            <a href="/guide/{{ guide.id }}" class="ml-auto text-sm text-blue-600 font-semibold px-4 py-2 bg-blue-50 rounded-lg hover:bg-blue-100 transition">View Profile</a>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="flex-grow bg-[#E5DDD5] p-6 overflow-y-auto flex flex-col gap-4">
+            
+            <div class="self-center bg-yellow-100 text-yellow-800 text-xs px-3 py-1 rounded-full shadow-sm mb-4">
+                Chat is end-to-end encrypted.
+            </div>
+
+            <div class="self-start max-w-[80%]">
+                <div class="bg-white text-slate-800 p-3 rounded-2xl rounded-tl-sm shadow-sm text-sm">
+                    Namaste! I'm {{ guide.name }}. How can I assist you with your upcoming tour?
+                </div>
+            </div>
+
+            {% for msg in messages %}
+            <div class="self-end max-w-[80%]">
+                <div class="bg-[#dcf8c6] text-slate-800 p-3 rounded-2xl rounded-tr-sm shadow-sm text-sm">
+                    {{ msg.content }}
+                </div>
+                <div class="text-[10px] text-gray-500 text-right mt-1">{{ msg.timestamp }}</div>
+            </div>
+            {% endfor %}
+            
+        </div>
+
+        <!-- Input Area -->
+        <div class="bg-gray-50 p-4 border-t border-gray-200">
+            <form method="POST" class="flex gap-4">
+                <input type="text" name="content" placeholder="Type a message..." class="flex-grow border border-gray-300 rounded-full px-5 py-3 outline-none focus:border-blue-500 text-sm" autocomplete="off" required autofocus>
+                <button type="submit" class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-blue-700 transition flex-shrink-0 shadow-md">
+                    <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+<script>
+    // Scroll to bottom of chat
+    const chatContainer = document.querySelector('.overflow-y-auto');
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+</script>
+{% endblock %}

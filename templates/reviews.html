@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="bg-gray-50 min-h-screen py-10">
+    <div class="max-w-4xl mx-auto px-6">
+        
+        <div class="flex items-center gap-4 mb-8">
+            <a href="/guide/{{ guide.id }}" class="w-10 h-10 bg-white rounded-full flex justify-center items-center shadow-sm text-gray-500 hover:text-blue-600 transition">
+                &larr;
+            </a>
+            <h1 class="text-3xl font-extrabold text-slate-800">Reviews for {{ guide.name }}</h1>
+        </div>
+
+        <!-- Write a Review -->
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-8 mb-10">
+            <h3 class="font-bold text-slate-800 mb-4 text-lg">Write a Review</h3>
+            {% if session.get('user') %}
+            <form method="POST" class="flex flex-col gap-5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Rating (1-5)</label>
+                    <select name="rating" class="border border-gray-300 rounded-xl p-3 w-40 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="1">1 - Terrible</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Your Experience</label>
+                    <textarea name="comment" rows="4" class="w-full border border-gray-300 rounded-xl p-4 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm" placeholder="Tell us how {{ guide.name }} made your trip special..." required></textarea>
+                </div>
+                <button type="submit" class="bg-blue-600 text-white font-bold py-3.5 px-8 rounded-xl self-start hover:bg-blue-700 transition">Post Review</button>
+            </form>
+            {% else %}
+            <p class="text-gray-500 text-sm px-4 py-8 bg-gray-50 rounded-xl border border-dashed border-gray-300 text-center">You must be logged in to write a review. <a href="/login" class="text-blue-600 font-bold hover:underline">Log in here</a>.</p>
+            {% endif %}
+        </div>
+
+        <!-- Existing Reviews List -->
+        <h3 class="font-bold text-slate-800 mb-4 text-lg">All Reviews ({{ reviews|length }})</h3>
+        
+        <div class="flex flex-col gap-4">
+            {% for review in reviews %}
+            <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
+                            {{ review.user_name[0] }}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">{{ review.user_name }}</h4>
+                            <div class="text-[10px] text-gray-400 capitalize">{{ review.timestamp }}</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 text-sm">
+                        {% for _ in range(review.rating) %}★{% endfor %}
+                        {% for _ in range(5 - review.rating) %}☆{% endfor %}
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 mt-2 leading-relaxed">"{{ review.comment }}"</p>
+            </div>
+            {% endfor %}
+
+            {% if not reviews %}
+            <div class="bg-white border border-gray-100 rounded-2xl p-10 shadow-sm text-center text-gray-500 border-dashed">
+                <p>No reviews yet. Be the first to share your experience!</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="flex justify-center items-center min-h-screen bg-gray-50">
+
+    <div class="bg-white p-8 rounded-2xl shadow w-full max-w-md">
+
+        <h2 class="text-2xl font-bold mb-6 text-center">
+            Book Your Tour
+        </h2>
+
+        <form method="POST">
+
+            <!-- Date -->
+            <label class="block text-sm font-semibold mb-2">
+                Select Date
+            </label>
+            <input type="date" name="date" required
+                class="w-full p-3 mb-4 border rounded-xl">
+
+            <!-- Time -->
+            <label class="block text-sm font-semibold mb-2">
+                Select Time
+            </label>
+            <select name="time"
+                class="w-full p-3 mb-6 border rounded-xl">
+                <option>09:00 AM</option>
+                <option>01:00 PM</option>
+                <option>04:00 PM</option>
+            </select>
+
+            <!-- Button -->
+            <button
+                class="w-full bg-blue-600 text-white py-3 rounded-xl hover:bg-blue-700">
+                Confirm Booking
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

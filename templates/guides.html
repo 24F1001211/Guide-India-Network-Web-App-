@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="p-8 bg-gray-50 min-h-screen">
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold mb-8 text-center">
+        Explore Local Guides
+    </h1>
+
+    <!-- Guides Grid -->
+    <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+
+        {% for guide in guides %}
+        <div class="bg-white rounded-2xl shadow hover:shadow-lg transition p-5 text-center">
+
+            <!-- Avatar -->
+            <img src="https://i.pravatar.cc/150?img={{ loop.index }}"
+                 class="mx-auto rounded-full mb-4 w-24 h-24">
+
+            <!-- Name -->
+            <h3 class="text-lg font-bold">{{ guide.name }}</h3>
+
+            <!-- Info -->
+            <p class="text-gray-500 text-sm">
+                {{ guide.location }} • {{ guide.specialty }}
+            </p>
+
+            <!-- Price -->
+            <p class="mt-2 font-semibold">
+                ₹{{ guide.price }}/day
+            </p>
+
+            <!-- Rating -->
+            <p class="text-yellow-500 text-sm mt-1">
+                ⭐ {{ guide.rating }}
+            </p>
+
+            <!-- Button -->
+            <a href="/guide/{{ guide.id }}"
+               class="block mt-4 bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700">
+                View Profile
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

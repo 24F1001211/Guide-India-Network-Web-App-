@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="flex min-h-[calc(100vh-73px)]">
+
+    <!-- LEFT IMAGE -->
+    <div class="hidden lg:flex w-1/2 relative bg-slate-900">
+        <img src="/static/images/taj.jpg"
+             class="absolute w-full h-full object-cover grayscale-[30%]">
+             
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+        <div class="relative z-10 p-16 flex flex-col justify-end h-full">
+            <h1 class="text-5xl font-extrabold text-white mb-4 leading-tight">
+                Join our <br/> Growing Community
+            </h1>
+            <p class="text-lg text-slate-200">
+                Create an account to book your next adventure,<br/>or register as a local guide to share your passion.
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="flex w-full lg:w-1/2 items-center justify-center bg-white border-l border-gray-100 py-12">
+
+        <div class="w-full max-w-sm px-6">
+
+            <h2 class="text-3xl font-bold mb-2 text-slate-800">Create Account</h2>
+            <p class="text-gray-500 mb-8 text-sm">
+                Please enter your details to sign up.
+            </p>
+
+            <form method="POST">
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                    <input type="text" name="name" placeholder="John Doe"
+                        class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                    <input type="email" name="email" placeholder="name@example.com"
+                        class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all">
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                    <input type="password" name="password" placeholder="••••••••"
+                        class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-all">
+                </div>
+
+                <div class="mb-6 bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <label class="flex items-center text-gray-800 cursor-pointer font-medium text-sm">
+                        <input type="checkbox" name="is_guide" value="1" class="mr-3 w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600">
+                        Join as a Guide
+                    </label>
+                    <p class="ml-7 mt-1 text-xs text-gray-500">Enable this if you wish to offer tours.</p>
+                </div>
+
+                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl transition-all mb-6">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="text-sm text-center text-gray-600 mt-4">
+                Already have an account?
+                <a href="/login" class="text-blue-600 font-semibold hover:underline">Log in</a>
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

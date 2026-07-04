@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="max-w-6xl mx-auto py-10">
+    <h1 class="text-3xl font-bold mb-8">Explore Local Guides</h1>
+    <form action="/search" method="GET" class="flex gap-4 mb-10">
+        <input name="location" placeholder="e.g. Jaipur" class="border p-3 rounded-xl w-72">
+        <button class="bg-blue-600 text-white px-8 rounded-xl font-bold">Search</button>
+    </form>
+    {% if message %}<p class="text-slate-400 italic">{{ message }}</p>{% endif %}
+    <div class="grid grid-cols-3 gap-6">
+        {% for guide in guides %}
+        <div class="bg-white p-6 rounded-3xl border shadow-sm">
+            <span class="bg-blue-50 text-blue-600 text-[10px] font-bold px-2 py-1 rounded">VERIFIED</span>
+            <h3 class="font-bold text-lg mt-2">{{ guide.name }}</h3>
+            <p class="text-slate-400 text-xs mb-4">{{ guide.location }}</p>
+            <a href="/booking/{{ guide.id }}" class="block text-center border py-2 rounded-xl text-sm font-bold">Book Now</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

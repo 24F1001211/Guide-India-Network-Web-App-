@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="flex items-center justify-center min-h-[80vh]">
+    <div class="bg-white p-10 rounded-3xl shadow-xl text-center max-w-md">
+        <div class="text-green-500 text-5xl mb-4">✔</div>
+        <h1 class="text-2xl font-bold">Booking Confirmed!</h1>
+        <p class="text-gray-500 text-sm mt-2">Pack your bags, {{ name }}. Your adventure for {{ date }} is ready.</p>
+        <div class="my-6 p-4 bg-gray-50 rounded-xl">
+            <p class="text-xs text-gray-400 uppercase">Total Paid</p>
+            <p class="text-2xl font-bold text-slate-900">₹{{ "{:,.2f}".format(total) }}</p>
+        </div>
+        <a href="/" class="inline-block mt-4 text-blue-600 font-bold text-sm hover:underline">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

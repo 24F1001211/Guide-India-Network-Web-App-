@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="p-8 bg-gray-50 min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+
+        <h1 class="text-3xl font-bold mb-8 text-center">
+            My Bookings
+        </h1>
+
+        {% for b in bookings %}
+        <div class="bg-white p-5 rounded-2xl shadow mb-4 flex justify-between items-center">
+
+            <!-- Booking Info -->
+            <div>
+                <h3 class="font-bold text-lg">{{ b.name }}</h3>
+                <p class="text-gray-500 text-sm">{{ b.location }}</p>
+                <p class="text-sm mt-1">
+                    📅 {{ b.date }} | ⏰ {{ b.time }}
+                </p>
+            </div>
+
+            <!-- Cancel -->
+            <a href="/cancel/{{ b.id }}"
+               class="text-red-500 hover:underline text-sm">
+                Cancel
+            </a>
+
+        </div>
+        {% else %}
+            <p class="text-center text-gray-500">
+                No bookings yet.
+            </p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

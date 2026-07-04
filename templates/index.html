@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="relative bg-slate-900 h-[70vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 opacity-40 bg-cover bg-center" style="background-image: url('/static/images/taj.jpg');"></div>
+    
+    <div class="relative z-10 text-center px-6">
+        <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight">Experience India</h1>
+        <p class="text-xl text-slate-200 max-w-2xl mx-auto mb-10">
+            Connect with certified local guides to discover hidden gems, authentic flavors, and untold stories.
+        </p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+            <a href="/search" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-2xl font-bold shadow-2xl transition-all">Explore Guides</a>
+            <a href="/signup" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-10 py-4 rounded-2xl font-bold transition-all">Join as a Guide</a>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-6xl mx-auto py-20 px-6">
+    <h2 class="text-3xl font-black text-slate-900 mb-12 text-center">Tailored experiences for every traveler</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm text-center">
+            <div class="text-3xl mb-4">🪔</div>
+            <h3 class="font-bold">Spiritual</h3>
+        </div>
+        <div class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm text-center">
+            <div class="text-3xl mb-4">🏛️</div>
+            <h3 class="font-bold">Cultural</h3>
+        </div>
+        <div class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm text-center">
+            <div class="text-3xl mb-4">🍲</div>
+            <h3 class="font-bold">Food</h3>
+        </div>
+        <div class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm text-center">
+            <div class="text-3xl mb-4">🧗</div>
+            <h3 class="font-bold">Adventure</h3>
+        </div>
+    </div>
+</div>
+{% endblock %}
